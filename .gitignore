@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# Secrets: only the example file goes into git
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log

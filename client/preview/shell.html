@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%%TITLE%%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="%%FONT_URL%%">
+<style>
+:root{--bg:#f3f5fb;--tx:#161824;--mut:#5a6072;--chip:#e3e7f3;--line:#d3d8e6;--acc:#1f5eff;--on:#fff;color-scheme:only light}
+:root.dark{--bg:#0d0f16;--tx:#f1f3fb;--mut:#a5abbe;--chip:#232838;--line:#2e3446;--acc:#8fb0ff;--on:#0a1a44;color-scheme:only dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:%%FONT%%}
+#root,#root *{font-family:%%FONT%%}
+#root{display:flex;flex-direction:column;height:100dvh;position:relative;isolation:isolate}
+#root>div{flex:1;min-height:0}
+#root :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#root input:focus-visible,#root textarea:focus-visible{outline-offset:-2px}
+.status,.home,.notes{display:none}
+@media (min-width:700px){
+  html,body{height:auto;min-height:100vh}
+  .stage{display:flex;flex-wrap:wrap;gap:40px 64px;justify-content:center;align-items:flex-start;padding:36px 32px 56px;max-width:1180px;margin:0 auto}
+  .device{position:relative;flex:none;width:402px;height:860px;overflow:hidden;border-radius:%%RADIUS%%;transform:translateZ(0);box-shadow:0 0 0 9px #14161f,0 0 0 10px #3a3f50,0 24px 60px rgba(20,25,50,.25)}
+  #root{height:100%}
+  .status{display:flex;position:absolute;z-index:12;inset:0 0 auto;height:46px;align-items:center;justify-content:space-between;padding:6px 28px 0;font-size:16px;font-weight:600;pointer-events:none}
+  .status svg{height:13px;fill:currentColor}
+  .home{display:block;position:absolute;z-index:40;bottom:7px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--tx);opacity:.85;pointer-events:none}
+  .notes{display:block;flex:1 1 340px;max-width:560px;padding-top:8px}
+  .notes h1{font-size:38px;line-height:1.05;margin:0}
+  .notes h2{font-size:20px;margin:30px 0 10px}
+  .notes p{margin:12px 0 0;color:var(--mut);max-width:60ch;font-size:16px;line-height:1.45}
+  .row{display:flex;flex-wrap:wrap;gap:8px}
+  .row button{font:600 15px %%FONT%%;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--chip);color:var(--tx);cursor:pointer;display:flex;align-items:center;gap:9px}
+  .row button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .row button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+  .row i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+  dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);font-size:15px;margin:0}
+  dt,dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}dt{color:var(--mut);padding-right:12px}dd{font-weight:600;overflow-wrap:anywhere}
+}
+@media (min-width:980px){.notes{position:sticky;top:36px}}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="device">
+<div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 66 13"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="11" rx="1"/><rect x="39" y="1" width="22" height="11" rx="3.5"/><rect x="62.5" y="4.5" width="2" height="4" rx="1"/></svg></div>
+<div id="root"></div>
+<div class="home" aria-hidden="true"></div>
+</div>
+<aside class="notes">
+%%NOTES%%
+</aside>
+</div>
+<script>
+globalThis.__previewInsets = matchMedia('(min-width:700px)').matches ? { top: 46, bottom: 16, left: 0, right: 0 } : { top: 0, bottom: 0, left: 0, right: 0 };
+</script>
+<script>%%APP%%</script>
+<script>
+(() => {
+  const app = globalThis.kostenklar;
+  const buttons = [...document.querySelectorAll('[data-screen],[data-accent],[data-mode]')];
+  const sync = () => {
+    const { accent, mode } = app.prefs();
+    document.documentElement.classList.toggle('dark', mode === 'dark');
+    for (const b of buttons) {
+      if (b.dataset.accent) b.setAttribute('aria-pressed', b.dataset.accent === accent);
+      if (b.dataset.mode) b.setAttribute('aria-pressed', b.dataset.mode === mode);
+    }
+  };
+  document.querySelector('.notes').addEventListener('click', ({ target }) => {
+    const { screen, accent, mode } = target.closest('button')?.dataset ?? {};
+    if (screen) app.open(screen);
+    if (accent) app.setAccent(accent);
+    if (mode) app.setMode(mode);
+  });
+  app.onPrefs(sync);
+  sync();
+})();
+</script>
+</body>
+</html>
