@@ -14,6 +14,8 @@ Para iOS 26 nuk ka Liquid Glass; `surface.ios.tsx` përdor atëherë sfond të p
 
 ## Rregullat
 
+- Një faqe ka **një temë, një përgjigje dhe një buton kryesor**. Detajet hapen në faqen e tyre.
+- Çdo numër i madh ka një fjali të thjeshtë që e shpjegon.
 - Aplikacioni hapet gjithmonë **i çelët**, çfarëdo që të ketë telefoni. I errët bëhet vetëm te Biznesi → Pamja.
 - Ngjyra kryesore ndjek degën: zejtari blu, gastronomi korale, pastrim gurkali, e lirë vjollcë. Përdoruesi mund ta ndryshojë.
 - Ngjyrat merren nga `useColors()`, masat nga `theme/metrics.ts`. Asnjë ngjyrë e shkruar me dorë në ekrane (përjashtim: letra e faturës, gjithmonë e bardhë).

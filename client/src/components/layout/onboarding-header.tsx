@@ -6,8 +6,8 @@ import { useInsets } from '@/hooks/use-insets';
 import { LanguageButton } from './language-button';
 import { TopBar } from './top-bar';
 
-const STEPS = ['person', 'business', 'tax'];
-const TITLES = ['ob.s1', 'ob.s2', 'ob.s3'] as const;
+const STEPS = ['person', 'business', 'tax', 'plan', 'payment'];
+const TITLES = ['ob.s1', 'ob.s2', 'ob.s3', 'v2.plan', 'v2.pay'] as const;
 
 /** Koka e përbashkët e regjistrimit: mbetet në vend, ndërsa hapat ndërrohen poshtë. */
 export function OnboardingHeader() {

@@ -1,8 +1,10 @@
 /** Teksti anash telefonit në secilin artifact. */
 export const SCREENS = [
-  ['onboarding', 'Regjistrimi'], ['plans', 'Planet'], ['start', 'Kreu'], ['orders', 'Punët'], ['details', 'Puna'], ['people', 'Ekipi i punës'],
-  ['material', 'Materiali'], ['drive', 'Udhëtimi'], ['price', 'Çmimi'], ['calculation', 'Llogaritja'], ['offer', 'Oferta'], ['invoice', 'E-fatura'],
-  ['team', 'Ekipi'], ['business', 'Biznesi'], ['glossary', 'Fjalori'],
+  ['onboarding', 'Regjistrimi'], ['tax', 'Tatimi dhe banka'], ['plan', 'Paketa'], ['payment', 'Pagesa'], ['start', 'Kreu'],
+  ['quick', 'Llogaritje e shpejtë'], ['hours', 'Orët'], ['orders', 'Punët'], ['job', 'Puna'], ['client', 'Klienti'],
+  ['people', 'Ekipi i punës'], ['material', 'Materiali'], ['travel', 'Udhëtimi'], ['extras', 'Kosto të tjera'], ['price', 'Çmimi'],
+  ['money', 'Ku shkojnë paratë'], ['offer', 'Oferta'], ['invoice', 'E-fatura'], ['team', 'Ekipi'], ['business', 'Biznesi'],
+  ['plans', 'Krahasimi i paketave'], ['glossary', 'Fjalori'],
 ];
 
 export const KITS = {

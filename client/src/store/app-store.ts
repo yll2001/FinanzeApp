@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { emptyData, newEmployee, newOrder, newTimeEntry } from '@/data/defaults';
 import type {
-  AppData, Billing, Company, Employee, FixedCost, Guides, Order, PlanId, QuickInput, Role, Settings, TimeEntry,
+  AppData, Billing, Company, Employee, FixedCost, Guides, Order, PaymentMethod, PlanId, QuickInput, Role, Settings, TimeEntry,
 } from '@/types';
 import { invoiceNumber, today } from '@/utils/date';
 import { loggedForOrder } from '@/utils/hours';
@@ -18,6 +18,7 @@ interface AppActions {
   finishOnboarding: () => void;
   setPlan: (plan: PlanId) => void;
   setBilling: (billing: Billing) => void;
+  setPayment: (payment: PaymentMethod) => void;
   updateCompany: (patch: Partial<Company>) => void;
   updateSettings: (patch: Partial<Settings>) => void;
   updateGuides: (patch: Partial<Guides>) => void;
@@ -57,6 +58,7 @@ export const useAppStore = create<AppStore>()((set, get) => ({
   finishOnboarding: () => set((s) => ({ onboarded: true, plan: s.plan ?? 'test' })),
   setPlan: (plan) => set({ plan }),
   setBilling: (billing) => set({ billing }),
+  setPayment: (payment) => set({ payment }),
   updateCompany: (patch) => set((s) => ({ company: { ...s.company, ...patch } })),
   updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
   updateGuides: (patch) => set((s) => ({ settings: { ...s.settings, guides: { ...s.settings.guides, ...patch } } })),

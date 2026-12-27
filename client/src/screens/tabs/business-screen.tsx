@@ -1,62 +1,55 @@
 import { useRouter } from 'expo-router';
-import { AppearanceSection } from '@/components/firm/appearance-section';
-import { BranchFields } from '@/components/firm/branch-fields';
-import { AddressFields, PersonFields } from '@/components/firm/company-fields';
-import { DefaultsSection } from '@/components/firm/defaults-section';
-import { GuidesSection } from '@/components/firm/guides-section';
-import { OverheadSection } from '@/components/firm/overhead-section';
+import { Group, PageTitle, Row } from '@/components/blocks';
 import { ResetSection } from '@/components/firm/reset-section';
-import { TaxFields } from '@/components/firm/tax-fields';
-import { SamplePicker } from '@/components/home/sample-picker';
 import { Screen } from '@/components/layout';
-import { Button, Section, Surface, Txt } from '@/components/ui';
+import { ToggleControl } from '@/components/ui/toggle-control';
 import { PLANS } from '@/constants/catalog';
+import { useCalcContext } from '@/hooks/use-calc-context';
 import { useI18n } from '@/hooks/use-i18n';
 import { languageInfo } from '@/i18n/languages';
 import { useAppStore } from '@/store/app-store';
+import { usePrefsStore } from '@/store/prefs-store';
+import { byKit } from '@/theme';
+import { fixedTotal } from '@/utils/calc';
+import type { SettingsSection } from '../settings-screen';
 
-const CARD = { gap: 14 };
-
+/** Biznesi si listë cilësimesh: çdo rresht hap një temë të vetme. */
 export function BusinessScreen() {
-  const { t, tr, lang } = useI18n();
+  const { t, tr, f, lang } = useI18n();
   const router = useRouter();
+  const company = useAppStore((s) => s.company);
+  const settings = useAppStore((s) => s.settings);
   const plan = useAppStore((s) => s.plan);
-  const { branch, trade } = useAppStore((s) => s.company);
-  const update = useAppStore((s) => s.updateCompany);
-  const language = languageInfo(lang);
+  const payment = useAppStore((s) => s.payment);
+  const chosen = PLANS.find((p) => p.id === plan) ?? PLANS[0];
+  const paidBy = payment === 'store' ? byKit({ ios: 'App Store', android: 'Google Play' }) : tr(payment === 'sepa' ? 'v2.paySepa' : 'v2.payCard');
+  const { mode, accent, setMode } = usePrefsStore();
+  const ctx = useCalcContext();
+  const open = (section: SettingsSection) => () => router.push({ pathname: '/settings/[section]', params: { section } });
   return (
     <Screen inTabs>
-      <Txt variant="h1" text={t('nav.firm')} accessibilityRole="header" />
-      <Section title={t('firm.lang')}>
-        <Button variant="outline" iconEnd="chevron" label={`${language.native} (${language.german})`} onPress={() => router.push('/language')} />
-      </Section>
-      <AppearanceSection />
-      <Section title={t('firm.data')}>
-        <Surface style={CARD}>
-          <PersonFields />
-          <AddressFields />
-        </Surface>
-      </Section>
-      <Section title={t('br.title')}>
-        <Surface style={CARD}>
-          <BranchFields hints branch={branch} trade={trade} onChange={update} />
-        </Surface>
-      </Section>
-      <Section title={t('firm.tax')}>
-        <Surface style={CARD}>
-          <TaxFields />
-        </Surface>
-      </Section>
-      <OverheadSection />
-      <DefaultsSection />
-      <GuidesSection />
-      <Section title={t('firm.more')}>
-        <Button label={tr('firm.plan', { x: PLANS.find((p) => p.id === plan)?.name ?? PLANS[0].name })} onPress={() => router.push('/plans')} />
-        <Button label={t('firm.glossary')} onPress={() => router.push('/glossary')} />
-      </Section>
-      <Section title={t('demo.title')}>
-        <SamplePicker />
-      </Section>
+      <PageTitle title={t('nav.firm')} />
+      <Group title={t('v2.company')}>
+        <Row icon="firm" title={t('firm.data')} note={company.name || tr('v2.empty')} onPress={open('company')} />
+        <Row icon={`branch-${company.branch}`} title={t('br.title')} note={tr(`br.${company.branch}`)} onPress={open('branch')} />
+        <Row icon="lock" title={t('firm.tax')} note={company.bank || tr('v2.empty')} onPress={open('tax')} />
+      </Group>
+      <Group title={t('v2.planPay')}>
+        <Row icon="check" title={t('v2.plan')} note={chosen.name} onPress={open('plan')} />
+        <Row icon="card" title={t('v2.pay')} note={chosen.free ? tr('plans.noPay') : paidBy} onPress={open('payment')} />
+      </Group>
+      <Group title={t('v2.calc')}>
+        <Row icon="start" title={t('firm.fixed')} note={f.eur0(fixedTotal(ctx))} onPress={open('overhead')} />
+        <Row icon="orders" title={t('firm.defaults')} note={`${tr('v2.profit')}: ${f.num(settings.profit)} %`} onPress={open('defaults')} />
+        <Row icon="warning" title={t('rw.title')} onPress={open('guides')} />
+      </Group>
+      <Group title={t('v2.app')}>
+        <Row icon="globe" title={t('firm.lang')} note={languageInfo(lang).native} onPress={() => router.push('/language')} />
+        <Row icon="info" title={t('v2.dark')} control={<ToggleControl accessibilityLabel={tr('v2.dark')} value={mode === 'dark'} onChange={(on) => setMode(on ? 'dark' : 'light')} />} />
+        <Row icon="trade-maler" title={t('v2.color')} note={tr(`th.${accent}`)} onPress={open('color')} />
+        <Row icon="branch-free" title={t('v2.samples')} onPress={open('samples')} />
+        <Row icon="search" title={t('gl.title')} onPress={() => router.push('/glossary')} />
+      </Group>
       <ResetSection />
     </Screen>
   );

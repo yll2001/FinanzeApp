@@ -11,8 +11,6 @@ export const GLOSSARY = [
 ] as const;
 export type GlossaryKey = (typeof GLOSSARY)[number];
 
-export const ORDER_STEPS = 5;
-export const INTRO_SLIDES = 5;
 
 /** Paketat. Çmimet mungojnë ende: vendosen kur të caktohen nga pronari i projektit. */
 export const PLANS = [

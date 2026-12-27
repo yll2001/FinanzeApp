@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
+import { Group, PageTitle, Row, Verdict } from '@/components/blocks';
 import { InvoicePaper } from '@/components/order/invoice-paper';
 import { FooterActions, Screen, TopBar } from '@/components/layout';
-import { Button, Collapsible, Columns, DateField, Field, Hero, Info, Pill, Segmented, Surface, Txt } from '@/components/ui';
+import { Collapsible, Columns, DateField, Field, Info, Segmented, Surface, Txt } from '@/components/ui';
 import { useI18n } from '@/hooks/use-i18n';
 import { useOrder } from '@/hooks/use-order';
 import { useAppStore } from '@/store/app-store';
@@ -31,15 +32,12 @@ export function InvoiceScreen() {
     <Screen
       header={<TopBar lead={tr('inv.ui')} title={meta.no} onBack={() => router.back()} />}
       footer={<FooterActions primary={{ label: t('inv.finish'), icon: 'check', onPress: finish }} />}>
-      <Hero style={{ gap: 12 }}>
-        <Pill tone="ok" label={t('inv.ready')} />
-        <Txt variant="price" text={f.eur(invoice.gross)} adjustsFontSizeToFit numberOfLines={1} />
-        <Txt variant="note" text={t('inv.total')}>{` · ${meta.no}`}</Txt>
-        <Columns>
-          <Button size="sm" icon="pdf" label={t('inv.einvPdf')} onPress={later} />
-          <Button size="sm" icon="share" label={t('inv.share')} onPress={later} />
-        </Columns>
-      </Hero>
+      <PageTitle title={t('v2.invoice')} />
+      <Verdict label={t('inv.total')} value={f.eur(invoice.gross)} sentence={tr('v2.invoiceReady')} health="ok" />
+      <Group>
+        <Row icon="pdf" title={t('inv.einvPdf')} onPress={later} />
+        <Row icon="share" title={t('inv.share')} onPress={later} />
+      </Group>
       <InvoicePaper invoice={invoice} />
       <Surface>
         <Collapsible title={t('inv.edit')}>

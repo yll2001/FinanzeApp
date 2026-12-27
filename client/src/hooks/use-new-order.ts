@@ -6,8 +6,8 @@ import type { Order } from '@/types';
 export function useNewOrder() {
   const router = useRouter();
   const addOrder = useAppStore((s) => s.addOrder);
-  return (patch?: Partial<Order>, step = 0) => {
+  return (patch?: Partial<Order>) => {
     const id = addOrder(patch);
-    router.push({ pathname: '/order/[id]', params: { id, step: String(step) } });
+    router.push({ pathname: '/order/[id]', params: { id } });
   };
 }

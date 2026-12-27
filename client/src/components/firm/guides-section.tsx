@@ -1,4 +1,4 @@
-import { Section, Stepper, Surface, Toggle, Txt } from '@/components/ui';
+import { Stepper, Surface, Toggle, Txt } from '@/components/ui';
 import { useI18n } from '@/hooks/use-i18n';
 import { useAppStore } from '@/store/app-store';
 
@@ -10,12 +10,10 @@ export function GuidesSection() {
   const guides = useAppStore((s) => s.settings.guides);
   const update = useAppStore((s) => s.updateGuides);
   return (
-    <Section title={t('rw.title')}>
-      <Surface style={{ gap: 14 }}>
-        <Txt variant="note" text={tr('rw.lead')} />
-        <Toggle label={t('rw.on')} value={guides.on} onChange={(on) => update({ on })} />
-        {guides.on && GUIDES.map(([key, step]) => <Stepper key={key} label={t(`rw.${key}`)} step={step} value={guides[key]} onChange={(v) => update({ [key]: v })} />)}
-      </Surface>
-    </Section>
+    <Surface style={{ gap: 14 }}>
+      <Txt variant="note" text={tr('rw.lead')} />
+      <Toggle label={t('rw.on')} value={guides.on} onChange={(on) => update({ on })} />
+      {guides.on && GUIDES.map(([key, step]) => <Stepper key={key} label={t(`rw.${key}`)} step={step} value={guides[key]} onChange={(v) => update({ [key]: v })} />)}
+    </Surface>
   );
 }

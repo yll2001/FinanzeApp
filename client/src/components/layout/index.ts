@@ -1,9 +1,11 @@
 export { AppTabs } from './app-tabs';
 export { FloatingNewOrder } from './floating-new-order';
 export { FooterActions } from './footer-actions';
+export { HomeHeader } from './home-header';
 export { LanguageButton } from './language-button';
 export { OnboardingHeader } from './onboarding-header';
 export { ScreenBackground } from './screen-background';
+export { PartPage } from './part-page';
 export { Screen } from './screen';
 export { Sheet } from './sheet';
 export { Toast } from './toast';

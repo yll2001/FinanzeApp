@@ -39,7 +39,7 @@ export function translateBilingual(lang: Lang, branch: Branch, key: TKey, vars?:
   if (lang === 'de' || WITHOUT_GERMAN.test(key)) return { text };
   if (vars && !VARS_WITH_GERMAN.has(key)) return { text };
   const raw = DICTIONARIES.de[roleKey(key, branch)];
-  if (!raw || raw.length > MAX_GERMAN_LENGTH || /[.!…]$/.test(raw)) return { text };
+  if (!raw || raw.length > MAX_GERMAN_LENGTH || /(?<!Nr)[.!…]$/.test(raw)) return { text };
   const german = fill(raw, vars);
   if (german.toLowerCase() === text.toLowerCase()) return { text };
   const unit = trailingUnit(text);

@@ -10,12 +10,14 @@ import { KITS, SCREENS } from '../preview/notes.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'dist');
+/** Direkt me node, sepse `npx` nuk niset kështu në Windows. */
+const EXPO_CLI = path.join(ROOT, 'node_modules/expo/bin/cli');
 const ACCENTS = [['cobalt', '#1f5eff', 'Blu'], ['coral', '#e64a25', 'Korale'], ['teal', '#009682', 'Gurkali'], ['violet', '#7343f5', 'Vjollcë']];
 
 const exportWeb = (kit) =>
   new Promise((resolve, reject) => {
-    const args = ['expo', 'export', '-p', 'web', '--output-dir', path.join(OUT, `web-${kit}`)];
-    const child = spawn('npx', args, { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, EXPO_PUBLIC_PREVIEW_KIT: kit } });
+    const args = [EXPO_CLI, 'export', '-p', 'web', '--output-dir', path.join(OUT, `web-${kit}`)];
+    const child = spawn(process.execPath, args, { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, EXPO_PUBLIC_PREVIEW_KIT: kit } });
     child.on('exit', (code) => (code ? reject(new Error(`expo export (${kit}) dështoi me kodin ${code}`)) : resolve()));
   });
 

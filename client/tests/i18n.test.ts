@@ -18,6 +18,9 @@ describe('Gjermanishtja në kllapa', () => {
   it('shfaqet pranë përkthimit', () => {
     expect(translateBilingual('sq', 'hw', 'f.street')).toMatchObject({ de: DICTIONARIES.de['f.street'] });
   });
+  it('mbetet te shkurtimet që mbarojnë me pikë', () => {
+    expect(translateBilingual('sq', 'hw', 'f.vatId')).toMatchObject({ de: 'USt-IdNr.' });
+  });
   it('mungon kur aplikacioni është në gjermanisht', () => {
     expect(translateBilingual('de', 'hw', 'f.street').de).toBeUndefined();
   });

@@ -1,6 +1,18 @@
 # Komponentët
 
-Importohen nga `@/components/ui` dhe `@/components/layout`.
+Importohen nga `@/components/blocks`, `@/components/ui` dhe `@/components/layout`.
+
+## blocks
+
+Çdo faqe e 2.0 ndërtohet nga këto:
+
+| Komponenti | Përdorimi |
+| --- | --- |
+| `PageTitle` | Ku jam dhe, me një fjali, çfarë bëj këtu |
+| `Verdict` | Përgjigjja e faqes: një numër i madh dhe një fjali |
+| `Group`, `Row` | Rreshta që shkojnë bashkë; rreshti hap një faqe ose mban një kontroll |
+| `Amount` | − numër +; numri edhe shkruhet |
+| `NextStep` | Çfarë kërkon vëmendje tani |
 
 ## ui
 
@@ -9,11 +21,11 @@ Importohen nga `@/components/ui` dhe `@/components/layout`.
 | `Txt` | I vetmi komponent për tekst; tregon vetë gjermanishten në kllapa |
 | `Button`, `TextButton`, `IconButton`, `Fab` | Veprime |
 | `Field`, `NumberField`, `Stepper`, `Slider`, `DateField`, `Select`, `Toggle` | Futja e të dhënave |
-| `Segmented`, `Chips`, `Tiles` | Një zgjedhje nga disa |
+| `Segmented`, `Tiles` | Një zgjedhje nga disa |
 | `Info` | Shpjegimi pranë një fushe, **gjithmonë i hapur** |
 | `Surface`, `Hero`, `Section`, `Columns`, `Collapsible` | Vendosja në faqe |
-| `Stat`, `TotalRow`, `Pill`, `StackedBar`, `StepProgress`, `Dots` | Rezultate dhe gjendje |
-| `EmptyState`, `Avatar`, `Icon` | Të tjera |
+| `TotalRow`, `Pill`, `StackedBar`, `StepProgress` | Rezultate dhe gjendje |
+| `Avatar`, `Icon` | Të tjera |
 
 ## layout
 
@@ -21,6 +33,8 @@ Importohen nga `@/components/ui` dhe `@/components/layout`.
 | --- | --- |
 | `Screen` | Çdo ekran: sfondi, hapësirat e sigurta, `header`, `footer` |
 | `Sheet` | Përmbajtja e një flete nga poshtë |
+| `PartPage` | Faqja e një pjese: kthimi, titulli, butoni „Gati“ |
+| `HomeHeader` | Koka e Kreut: data, përshëndetja, gjuha, rrethi i profilit |
 | `TopBar`, `FooterActions`, `OnboardingHeader` | Koka dhe butonat kryesorë |
 | `AppTabs`, `FloatingNewOrder` | Navigimi poshtë dhe „Punë e re“ |
 

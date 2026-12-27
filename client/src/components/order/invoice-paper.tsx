@@ -6,6 +6,7 @@ import { useAppStore } from '@/store/app-store';
 import { useColors } from '@/theme';
 import type { InvoiceCalc } from '@/utils/calc';
 import { formatterForLocale } from '@/utils/format';
+import { LTR_PROPS, LTR_STYLE } from '@/utils/ltr';
 
 const INK = '#1b1d24';
 const MUTED = '#5b6070';
@@ -31,7 +32,7 @@ export function InvoicePaper({ invoice }: { invoice: InvoiceCalc }) {
   const unitOf = (unit: string) => (T.units as Record<string, string>)[unit] ?? unit;
 
   return (
-    <View style={[styles.paper, { borderTopColor: c.accent }]}>
+    <View {...LTR_PROPS} style={[styles.paper, LTR_STYLE, { borderTopColor: c.accent }]}>
       <View>
         {text(company.name, true)}
         {text(`${company.owner} · ${company.street} · ${company.zip} ${company.city}`)}
@@ -87,7 +88,7 @@ export function InvoicePaper({ invoice }: { invoice: InvoiceCalc }) {
 }
 
 const styles = StyleSheet.create({
-  paper: { backgroundColor: '#ffffff', borderRadius: 14, borderTopWidth: 6, padding: 18, gap: 14, direction: 'ltr', boxShadow: '0 6px 24px rgba(20,20,45,0.14)' },
+  paper: { backgroundColor: '#ffffff', borderRadius: 14, borderTopWidth: 6, padding: 18, gap: 14, boxShadow: '0 6px 24px rgba(20,20,45,0.14)' },
   bold: { fontWeight: '700' },
   facts: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
   fact: { width: '50%' },

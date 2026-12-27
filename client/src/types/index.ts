@@ -8,6 +8,7 @@ export type PriceMode = 'markup' | 'margin' | 'price';
 export type TaxMode = 'regel' | 'klein';
 export type PlanId = 'test' | 'solo' | 'team';
 export type Billing = 'monat' | 'jahr';
+export type PaymentMethod = 'store' | 'sepa' | 'card';
 export type InvoiceLang = 'de' | 'en';
 export type Unit = 'h' | 'Stk' | 'm' | 'm²' | 'm³' | 'kg' | 't' | 'l' | 'km' | 'Tag' | 'pausch';
 
@@ -196,6 +197,7 @@ export interface AppData {
   onboarded: boolean;
   plan: PlanId | null;
   billing: Billing;
+  payment: PaymentMethod;
   company: Company;
   settings: Settings;
   fixed: FixedCost[];

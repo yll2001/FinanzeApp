@@ -15,7 +15,7 @@ export const EMPTY_COMPANY: Company = {
 };
 
 export const emptyData = (): AppData => ({
-  onboarded: false, plan: null, billing: 'monat',
+  onboarded: false, plan: null, billing: 'monat', payment: 'store',
   company: EMPTY_COMPANY, settings: DEFAULT_SETTINGS,
   fixed: [], employees: [], orders: [], times: [],
   quick: { br: 'hw', h: 16, wage: 22, mat: 400, km: 30, gut: 1500 },

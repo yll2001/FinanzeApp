@@ -1,12 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 import type { Label } from '@/i18n/translate';
-import type { OrderStatus } from '@/types';
 import { useColors } from '@/theme';
 import { Txt } from './text';
 
 export type Tone = 'neutral' | 'info' | 'ok' | 'low' | 'bad' | 'hidden';
-
-export const STATUS_TONE: Record<OrderStatus, Tone> = { draft: 'neutral', offer: 'info', work: 'info', billed: 'ok', done: 'ok' };
 
 export function useTone(tone: Tone): { ink: string; background: string } {
   const c = useColors();

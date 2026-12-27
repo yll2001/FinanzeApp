@@ -16,6 +16,7 @@ export default function OrderLayout() {
       <Stack.Screen name="invoice" />
       <Stack.Screen name="offer" options={sheet} />
       <Stack.Screen name="import" options={sheet} />
+      <Stack.Screen name="item" options={sheet} />
     </Stack>
   );
 }
