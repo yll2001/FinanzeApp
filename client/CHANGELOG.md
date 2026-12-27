@@ -4,6 +4,7 @@
 
 - Puna nuk ka më hapa të gjatë: një faqe me çmimin dhe një faqe për çdo pjesë (klienti, ekipi, materiali, udhëtimi, kosto të tjera, çmimi).
 - Regjistrimi në pesë hapa: ti, biznesi, tatimi dhe banka, paketa, pagesa. Pagesa është vetëm pamje, nuk paguhet asgjë.
+- Hapat e regjistrimit rrëshqasin anash në vend të zbehjes; shiriti mbushet bashkë me ta. Pa lëvizje kur telefoni kërkon më pak animacion.
 - Kreu me datën e sotme, përshëndetjen, gjuhën dhe rrethin e profilit.
 - Faqe të reja: llogaritja e shpejtë, orët e ditës, „Ku shkojnë paratë“. Biznesi është listë; çdo rresht hap një temë.
 - E-fatura me pamjen 2.0. Tekstet e reja në të 18 gjuhët.
