@@ -1,0 +1,293 @@
+// Field names follow client/src/types/index.ts, so the app and the database speak the same language.
+// Money and rates are Decimal, never Float. After every change: npm run db:migrate -- --name what_changed
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Branch {
+  hw
+  gastro
+  clean
+  free
+}
+
+enum Trade {
+  shk
+  maler
+  tischler
+  gala
+  dach
+  fliesen
+}
+
+enum Role {
+  meister
+  geselle
+  helfer
+  azubi
+}
+
+enum OrderStatus {
+  draft
+  offer
+  work
+  billed
+  done
+}
+
+enum Fuel {
+  diesel
+  benzin
+}
+
+enum PriceMode {
+  markup
+  margin
+  price
+}
+
+enum TaxMode {
+  regel
+  klein
+}
+
+enum PlanId {
+  test
+  solo
+  team
+}
+
+enum Billing {
+  monat
+  jahr
+}
+
+enum InvoiceLang {
+  de
+  en
+}
+
+enum TimeMode {
+  h
+  span
+}
+
+enum TimeType {
+  work
+  travel
+}
+
+/// A person who can log in. The id is the user id from Supabase Auth.
+model User {
+  id        String   @id @db.Uuid
+  email     String?
+  companyId String   @db.Uuid
+  company   Company  @relation(fields: [companyId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@index([companyId])
+}
+
+model Company {
+  id      String  @id @default(uuid()) @db.Uuid
+  owner   String  @default("")
+  name    String  @default("")
+  street  String  @default("")
+  zip     String  @default("")
+  city    String  @default("")
+  phone   String  @default("")
+  email   String  @default("")
+  trade   Trade?
+  branch  Branch  @default(hw)
+  taxMode TaxMode @default(regel)
+  taxNo   String  @default("")
+  vatId   String  @default("")
+  iban    String  @default("")
+  bic     String  @default("")
+  bank    String  @default("")
+  plan    PlanId  @default(test)
+  billing Billing @default(monat)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  settings  Settings?
+  users     User[]
+  fixed     FixedCost[]
+  employees Employee[]
+  orders    Order[]
+  times     TimeEntry[]
+  invoices  Invoice[]
+}
+
+model Settings {
+  companyId String      @id @db.Uuid
+  company   Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  prodHours Decimal     @default(120) @db.Decimal(8, 2)
+  risk      Decimal     @default(5) @db.Decimal(6, 2)
+  profit    Decimal     @default(12) @db.Decimal(6, 2)
+  vat       Decimal     @default(19) @db.Decimal(5, 2)
+  /// Days until an invoice is due.
+  due       Int         @default(14)
+  /// The next invoice number. Only the invoice transaction counts it up.
+  nextInv   Int         @default(1)
+  names     Boolean     @default(false)
+  invLang   InvoiceLang @default(de)
+  fuel      Fuel        @default(diesel)
+  cons      Decimal     @default(9) @db.Decimal(6, 2)
+  diesel    Decimal     @default(1.65) @db.Decimal(8, 3)
+  benzin    Decimal     @default(1.75) @db.Decimal(8, 3)
+  wear      Decimal     @default(0.25) @db.Decimal(8, 3)
+  guides    Json        @default("{\"on\":true,\"veh\":8,\"vehH\":6,\"waste\":15,\"mat\":60,\"cph\":75,\"margin\":10,\"food\":35}")
+}
+
+model FixedCost {
+  id        String   @id @default(uuid()) @db.Uuid
+  companyId String   @db.Uuid
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name      String   @default("")
+  amt       Decimal  @default(0) @db.Decimal(12, 2)
+  createdAt DateTime @default(now())
+
+  @@index([companyId])
+}
+
+model Employee {
+  id        String   @id @default(uuid()) @db.Uuid
+  companyId String   @db.Uuid
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name      String   @default("")
+  role      Role
+  wage      Decimal  @default(0) @db.Decimal(12, 2)
+  /// Factor for the extra wage costs (Lohnnebenkosten).
+  lnk       Decimal  @default(1.8) @db.Decimal(6, 3)
+  year      Int      @default(1)
+  verg      Decimal  @default(0) @db.Decimal(12, 2)
+  std       Decimal  @default(160) @db.Decimal(8, 2)
+  createdAt DateTime @default(now())
+
+  teams TeamMember[]
+  times TimeEntry[]
+
+  @@index([companyId])
+}
+
+model Order {
+  id        String      @id @default(uuid()) @db.Uuid
+  companyId String      @db.Uuid
+  company   Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  title     String      @default("")
+  trade     Trade?
+  branch    Branch
+  status    OrderStatus @default(draft)
+  date      DateTime    @db.Date
+
+  customerName   String @default("")
+  customerStreet String @default("")
+  customerZip    String @default("")
+  customerCity   String @default("")
+  customerEmail  String @default("")
+  customerRef    String @default("")
+
+  materials Json @default("[]")
+  machines  Json @default("[]")
+  items     Json @default("[]")
+  dur       Json @default("{\"w\":1,\"d\":5,\"h\":8}")
+  /// Only for gastronomy.
+  gx        Json @default("{\"guests\":0,\"perGuest\":true,\"drink\":0,\"dm\":150}")
+  /// Only for cleaning.
+  cx        Json @default("{\"area\":0,\"perf\":150,\"visits\":1,\"sw\":0,\"we\":0,\"night\":0,\"sp\":0,\"flat\":0}")
+
+  km        Decimal   @default(0) @db.Decimal(10, 2)
+  fuel      Fuel
+  cons      Decimal   @db.Decimal(6, 2)
+  fuelPrice Decimal   @db.Decimal(8, 3)
+  wear      Decimal   @db.Decimal(8, 3)
+  transport Decimal   @default(0) @db.Decimal(12, 2)
+  risk      Decimal   @db.Decimal(6, 2)
+  profit    Decimal   @db.Decimal(6, 2)
+  margin    Decimal   @default(20) @db.Decimal(6, 2)
+  priceMode PriceMode @default(markup)
+  target    Decimal   @default(0) @db.Decimal(12, 2)
+  /// The price the user felt was right.
+  gut       Decimal   @default(0) @db.Decimal(12, 2)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  team    TeamMember[]
+  times   TimeEntry[]
+  invoice Invoice?
+
+  @@index([companyId, createdAt])
+}
+
+/// An employee who works on an order.
+model TeamMember {
+  orderId    String   @db.Uuid
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  employeeId String   @db.Uuid
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  position   Int
+  hw         Decimal  @default(0) @db.Decimal(8, 2)
+  ht         Decimal  @default(0) @db.Decimal(8, 2)
+  calc       Json
+
+  @@id([orderId, employeeId])
+  @@index([employeeId])
+}
+
+model TimeEntry {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  employeeId String   @db.Uuid
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  orderId    String?  @db.Uuid
+  order      Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  date       DateTime @db.Date
+  mode       TimeMode @default(h)
+  hours      Decimal  @default(8) @db.Decimal(5, 2)
+  from       String   @default("07:00")
+  to         String   @default("16:00")
+  pause      Int      @default(30)
+  type       TimeType @default(work)
+  task       String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@index([companyId, date])
+  @@index([employeeId])
+  @@index([orderId])
+}
+
+/// An issued invoice. It is a snapshot: later changes to the company or the order do not touch it,
+/// and it stays when the order is deleted.
+model Invoice {
+  id          String      @id @default(uuid()) @db.Uuid
+  companyId   String      @db.Uuid
+  company     Company     @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  orderId     String?     @unique @db.Uuid
+  order       Order?      @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  number      String
+  date        DateTime    @db.Date
+  serviceDate DateTime    @db.Date
+  dueDate     DateTime    @db.Date
+  lang        InvoiceLang
+  title       String
+  seller      Json
+  customer    Json
+  lines       Json
+  net         Decimal     @db.Decimal(12, 2)
+  vatRate     Decimal     @db.Decimal(5, 2)
+  vat         Decimal     @db.Decimal(12, 2)
+  gross       Decimal     @db.Decimal(12, 2)
+  createdAt   DateTime    @default(now())
+
+  @@unique([companyId, number])
+}
